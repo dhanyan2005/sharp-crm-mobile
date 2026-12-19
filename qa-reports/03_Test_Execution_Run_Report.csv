@@ -1,0 +1,2 @@
+﻿Run_ID,Build_Artifact,App_Package,Target_Device,Android_Min_SDK,Total_Cases,Passed,Failed,Pass_Rate,Execution_Date
+RUN-2026-12-19,SHARP-CRM-release.apk (46.3 MB),com.mobile,Physical Android Device (RZCR8056CGJ),API 24 (Android 7.0+),10,10,0,100%,2026-12-19
