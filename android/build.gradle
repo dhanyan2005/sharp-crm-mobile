@@ -8,10 +8,12 @@ buildscript {
         kotlinVersion = "2.3.21"
     }
     repositories {
+        maven { url 'file:///C:/rn-local-repo' }
         google()
         mavenCentral()
     }
     dependencies {
+        classpath('com.google.gms:google-services:4.4.2')
         classpath("com.android.tools.build:gradle")
         classpath("com.facebook.react:react-native-gradle-plugin")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
@@ -19,3 +21,16 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
+subprojects { subproject ->
+    subproject.plugins.withId("com.android.library") {
+        subproject.android {
+            compileSdk = 37
+        }
+    }
+    subproject.plugins.withId("com.android.application") {
+        subproject.android {
+            compileSdk = 37
+        }
+    }
+}

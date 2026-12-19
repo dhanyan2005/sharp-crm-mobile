@@ -117,3 +117,10 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+apply plugin: 'com.google.gms.google-services'
+tasks.configureEach { task ->
+    if (task.name == 'extractReleaseNativeSymbolTables' || task.name == 'compileReleaseArtProfile') {
+        task.enabled = false
+    }
+}
